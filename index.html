@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Hand Gesture Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-hand-sparkles"></i> Real-Time Hand Gesture Detection</h1>
+            <p class="subtitle">Powered by YOLOv8 | Live webcam processing</p>
+        </header>
+
+        <div class="main-content">
+            <div class="camera-section">
+                <div class="video-container">
+                    <div class="video-wrapper">
+                        <video id="webcam" autoplay playsinline></video>
+                        <canvas id="overlay" class="overlay-canvas"></canvas>
+                        <div class="fps-counter" id="fps-counter">FPS: --</div>
+                    </div>
+                    <div class="video-controls">
+                        <button id="start-btn" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Start Detection
+                        </button>
+                        <button id="stop-btn" class="btn btn-danger" disabled>
+                            <i class="fas fa-stop"></i> Stop
+                        </button>
+                        <button id="screenshot-btn" class="btn btn-secondary">
+                            <i class="fas fa-camera"></i> Capture
+                        </button>
+                        <div class="resolution-selector">
+                            <label for="resolution">Resolution:</label>
+                            <select id="resolution">
+                                <option value="480p">640x480</option>
+                                <option value="720p" selected>1280x720</option>
+                                <option value="1080p">1920x1080</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="stats-card">
+                    <h3><i class="fas fa-chart-line"></i> Live Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Detection FPS</span>
+                            <span class="stat-value" id="detection-fps">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Hands Detected</span>
+                            <span class="stat-value" id="hand-count">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Confidence</span>
+                            <span class="stat-value" id="avg-confidence">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Status</span>
+                            <span class="stat-value status" id="status">Idle</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detections-card">
+                    <h3><i class="fas fa-list"></i> Current Detections</h3>
+                    <div class="detections-list" id="detections-list">
+                        <div class="empty-state">
+                            <i class="fas fa-hand"></i>
+                            <p>No hands detected yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gestures-card">
+                    <h3><i class="fas fa-gesture"></i> Gesture Library</h3>
+                    <div class="gestures-grid">
+                        <div class="gesture-item" data-gesture="open_palm">
+                            <i class="fas fa-hand-paper"></i>
+                            <span>Open Palm</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="fist">
+                            <i class="fas fa-hand-rock"></i>
+                            <span>Fist</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="peace">
+                            <i class="fas fa-hand-peace"></i>
+                            <span>Peace</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="thumbs_up">
+                            <i class="fas fa-thumbs-up"></i>
+                            <span>Thumbs Up</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="pointing">
+                            <i class="fas fa-hand-point-up"></i>
+                            <span>Pointing</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="ok_sign">
+                            <i class="fas fa-ok-sign"></i>
+                            <span>OK Sign</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <h3><i class="fas fa-history"></i> Detection History</h3>
+            <div class="history-grid" id="history-grid">
+                <!-- Captured frames will appear here -->
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Hand Gesture Detection System | Built with YOLOv8 & FastAPI</p>
+            <div class="connection-status">
+                <span class="status-dot" id="connection-status"></span>
+                <span id="connection-text">Disconnected</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
